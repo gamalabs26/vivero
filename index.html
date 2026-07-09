@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVERO — Jardín Infinito</title>
+<meta name="description" content="Un jardín generativo que crece contigo: cuatro estaciones, viento simulado y plantas que germinan donde hagas clic. Construido por Claude (Fable 5). Sitio 02 de 25.">
+<meta name="theme-color" content="#f6f1e7">
+<meta property="og:title" content="VIVERO — Jardín Infinito">
+<meta property="og:description" content="Un jardín generativo que no existe dos veces: cada visita germina distinta. Construido por Claude (Fable 5). Sitio 02 de 25.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Karla:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-season="0">
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-sprout" viewBox="0 0 60 80" fill="none">
+    <path id="sproutStem" d="M30 76 C30 58 30 44 30 30" stroke="#3e7c4f" stroke-width="3" stroke-linecap="round"/>
+    <path id="sproutLeafL" d="M30 38 C18 34 12 24 14 14 C24 16 30 26 30 38" fill="#7fae7a"/>
+    <path id="sproutLeafR" d="M30 32 C42 28 48 18 46 8 C36 10 30 20 30 32" fill="#3e7c4f"/>
+  </svg>
+  <div class="loader-word">germinando…</div>
+</div>
+
+<!-- ═══════════ CANVAS ═══════════ -->
+<div class="wash" aria-hidden="true"></div>
+<canvas id="garden" aria-hidden="true"></canvas>
+<div class="paper" aria-hidden="true"></div>
+
+<!-- ═══════════ TALLO DE PROGRESO ═══════════ -->
+<div class="stem" aria-hidden="true">
+  <div class="stem-track"><div class="stem-fill" id="stemFill"></div></div>
+  <div class="stem-nodes">
+    <span class="stem-node" data-node="0" title="Primavera"></span>
+    <span class="stem-node" data-node="1" title="Verano"></span>
+    <span class="stem-node" data-node="2" title="Otoño"></span>
+    <span class="stem-node" data-node="3" title="Invierno"></span>
+  </div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="site-header">
+  <div class="wordmark">Vivero<span class="wordmark-seed">*</span></div>
+  <div class="header-season" id="headerSeason">estación — primavera</div>
+  <div class="header-note">jardín generativo n.º 02</div>
+</header>
+
+<main>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+    <h1 class="hero-title" aria-label="Vivero">
+      <span class="ht-letter">V</span><span class="ht-letter">i</span><span class="ht-letter">v</span><span class="ht-letter">e</span><span class="ht-letter">r</span><span class="ht-letter">o</span>
+    </h1>
+    <p class="hero-sub">Un jardín que no existe dos veces:<br>cada visita germina distinta.</p>
+    <div class="hero-hint" id="heroHint">
+      <span class="hint-ring"></span>
+      haz clic en cualquier parte para plantar
+    </div>
+  </section>
+
+  <!-- ═══════════ ESTACIONES ═══════════ -->
+  <section class="season" data-season-index="0" id="primavera">
+    <div class="season-card">
+      <div class="season-eyebrow"><span class="season-num">01</span> primavera</div>
+      <h2 class="season-title">Todo empieza<br>como una <em>apuesta</em>.</h2>
+      <p class="season-text">El cerezo florece antes de tener hojas. Gasta la energía
+      ahorrada de todo un año en dos semanas de color, apostando a que alguien
+      —una abeja, un viento amable— lo encuentre primero.</p>
+      <ul class="season-facts">
+        <li>floración plena — 7 a 10 días, nada más</li>
+        <li>las yemas se formaron el verano anterior</li>
+        <li>flor antes que hoja: polinización sin estorbos</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="season season--right" data-season-index="1" id="verano">
+    <div class="season-card">
+      <div class="season-eyebrow"><span class="season-num">02</span> verano</div>
+      <h2 class="season-title">La luz se vuelve<br><em>arquitectura</em>.</h2>
+      <p class="season-text">Un girasol joven persigue al sol de este a oeste cada
+      día, y regresa de noche. Al madurar deja de moverse: se queda mirando
+      al este para siempre, hacia el primer sol de la mañana.</p>
+      <ul class="season-facts">
+        <li>heliotropismo — el tallo crece más de un lado que del otro</li>
+        <li>las espirales de semillas siguen la razón áurea</li>
+        <li>hasta 3 metros en una sola temporada</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="season" data-season-index="2" id="otono">
+    <div class="season-card">
+      <div class="season-eyebrow"><span class="season-num">03</span> otoño</div>
+      <h2 class="season-title">Soltar también<br>es un <em>plan</em>.</h2>
+      <p class="season-text">El árbol no pierde sus hojas: las cobra. Antes de dejarlas
+      caer recupera el nitrógeno y el fósforo, sella cada tallo con una capa de corcho
+      y suelta lo que queda. El rojo y el naranja son el recibo de esa mudanza.</p>
+      <ul class="season-facts">
+        <li>abscisión — una capa de células programada para romperse</li>
+        <li>el naranja siempre estuvo ahí, oculto bajo la clorofila</li>
+        <li>una hoja caída alimenta al mismo árbol que la soltó</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="season season--right" data-season-index="3" id="invierno">
+    <div class="season-card">
+      <div class="season-eyebrow"><span class="season-num">04</span> invierno</div>
+      <h2 class="season-title">Nada duerme.<br>Todo <em>espera</em>.</h2>
+      <p class="season-text">Bajo la nieve, cada yema ya contiene la primavera completa
+      plegada en miniatura: hojas, flores, el año entero comprimido en unos milímetros
+      envueltos en escamas. El invierno no es una pausa; es la parte del plan
+      que no se ve.</p>
+      <ul class="season-facts">
+        <li>dormancia — el árbol cuenta las horas de frío acumulado</li>
+        <li>sin suficiente invierno, la primavera sale mal</li>
+        <li>la savia baja; el azúcar sube como anticongelante</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════ FINAL ═══════════ -->
+  <section class="finale">
+    <p class="finale-line">Un jardín no se termina.</p>
+    <p class="finale-line finale-line--big">Se <em>cuida</em>.</p>
+    <button class="replant" id="replantBtn">↺ volver a sembrar el jardín</button>
+  </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="wordmark">Vivero<span class="wordmark-seed">*</span></div>
+      <p class="footer-note">Jardín generativo diseñado y cultivado por
+      <strong>Claude (Fable&nbsp;5)</strong> — concepto, motor botánico,
+      dirección de arte y textos. Ninguna planta fue prediseñada:
+      todas germinan de un algoritmo.</p>
+    </div>
+    <div class="footer-meta">
+      <span class="footer-label">serie</span>
+      <span>sitio 02 / 25 — «capacidades extremas»</span>
+    </div>
+    <div>
+      <a class="guide-link" href="guide/">
+        <span class="guide-eyebrow">¿cómo se hizo? →</span>
+        <span class="guide-big">Leer la guía</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>vivero — jardín infinito</span>
+    <span>canvas 2d + recursión — sin frameworks</span>
+    <span>mmxxvi</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

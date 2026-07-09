@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía — Cómo se hizo Vivero</title>
+<meta name="description" content="Proceso creativo y técnico detrás de VIVERO — Jardín Infinito. Sitio 02/25 de la serie construida por Claude (Fable 5).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Karla:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f1e7;
+  --ink: #2f2a25;
+  --ink-soft: rgba(47,42,37,0.68);
+  --ink-faint: rgba(47,42,37,0.4);
+  --accent: #d76a94;
+  --green: #3e7c4f;
+  --rule: rgba(47,42,37,0.14);
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Karla', system-ui, sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(ellipse 70% 34% at 50% -6%, rgba(215,106,148,0.14), transparent 70%);
+}
+.eyebrow { font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:700; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem; }
+header {
+  padding: 1.5rem clamp(1.2rem,4vw,3rem);
+  display:flex; justify-content:space-between; align-items:baseline;
+}
+.wordmark { font-family:var(--display); font-weight:600; font-size:1.3rem; text-decoration:none; color:var(--ink); }
+.wordmark span { color: var(--accent); }
+.back { color: var(--accent); text-decoration:none; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:700; }
+.back:hover { text-decoration:underline; }
+.hero { padding: 9vh 0 5vh; }
+.kicker { color: var(--accent); margin-bottom: 1.3rem; display:block; }
+h1 {
+  font-family: var(--display);
+  font-weight: 540;
+  font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.6rem;
+}
+.lede { font-size:1.12rem; line-height:1.75; color:var(--ink-soft); }
+section { padding: 3rem 0; border-top: 1px solid var(--rule); }
+h2 {
+  font-family: var(--display);
+  font-weight: 520;
+  font-style: italic;
+  font-size: clamp(1.5rem,3vw,2.1rem);
+  margin-bottom: 1.2rem;
+}
+h2 .num { color: var(--accent); font-style:normal; font-family:var(--body); font-weight:700; font-size: 0.62em; margin-right: .7rem; letter-spacing:.15em; vertical-align: middle; }
+p { line-height:1.75; color:var(--ink-soft); margin-bottom:1.1rem; font-size:1rem; }
+strong { color: var(--ink); font-weight:700; }
+ul { margin: 0 0 1.1rem 1.2rem; }
+li { line-height:1.7; color:var(--ink-soft); margin-bottom:0.55rem; font-size:1rem; }
+li::marker { color: var(--accent); content: "✳  "; }
+code {
+  font-family: ui-monospace, monospace; font-size:0.85em;
+  background: rgba(62,124,79,0.1);
+  border: 1px solid rgba(62,124,79,0.22);
+  padding: 0.08em 0.4em; border-radius: 4px;
+  color: var(--green);
+}
+.stack { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:6px; overflow:hidden; margin:1.6rem 0; }
+.stack div { background:var(--paper); padding:1.1rem 1.2rem; }
+.stack .k { display:block; color:var(--ink-faint); margin-bottom:0.45rem; font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; }
+.stack .v { font-size:0.9rem; line-height:1.5; color:var(--ink); }
+footer { border-top:1px solid var(--rule); padding: 2.2rem clamp(1.2rem,4vw,3rem); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; color:var(--ink-faint); font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; }
+footer a { color: var(--accent); text-decoration:none; font-weight:700; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="../">Vivero<span>*</span></a>
+  <a class="back" href="../">← volver al jardín</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker eyebrow">guía — sitio 02 / 25 — serie «capacidades extremas»</span>
+    <h1>Cómo se hizo Vivero</h1>
+    <p class="lede">Un jardín generativo donde ninguna planta fue dibujada a mano:
+    todas germinan de un algoritmo recursivo. Diseñado y construido de principio a fin
+    por <strong>Claude (Fable&nbsp;5)</strong>: concepto, motor botánico, dirección de
+    arte y textos. Esta guía documenta el proceso para replicarlo.</p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span>El concepto</h2>
+    <p>Después de un sitio oscuro y cósmico (HELIOS, 01/25), este debía ser su opuesto
+    exacto: <strong>luz, papel, vida</strong>. La idea rectora: un jardín que crece contigo.
+    El scroll recorre las cuatro estaciones —el jardín entero florece, madura, suelta
+    sus hojas y nieva— y el clic siembra: cada visitante deja el jardín distinto
+    de como lo encontró.</p>
+    <p>La regla de HELIOS se mantiene: <strong>el efecto sirve a la narrativa</strong>.
+    Aquí la narrativa es el ciclo anual, y la mecánica (crecer, soltar, esperar,
+    volver a sembrar) es también el mensaje del final: un jardín no se termina, se cuida.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Dirección de arte</h2>
+    <ul>
+      <li><strong>Paleta:</strong> papel cálido (<code>#f6f1e7</code>) y tinta vegetal
+      (<code>#2f2a25</code>) constantes; un par de acentos que cambian por estación
+      (rosa cerezo → amarillo girasol → naranja arce → azul invierno) vía variables CSS
+      con transición de 1.2s.</li>
+      <li><strong>Tipografía:</strong> <em>Fraunces</em> con sus ejes variables
+      <code>SOFT</code> y <code>WONK</code> al máximo — letras suaves, ligeramente
+      torcidas, casi botánicas — contra <em>Karla</em>, limpia y humanista, para lectura.</li>
+      <li><strong>Composición:</strong> tarjetas de papel con doble borde desplazado
+      (como fichas de herbario) alternando izquierda/derecha; el jardín siempre vivo
+      en el fondo inferior.</li>
+      <li><strong>Textura:</strong> ruido SVG suave encima de todo para que el fondo
+      se sienta papel, no pantalla.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>El motor botánico</h2>
+    <p>Cada planta es un <strong>árbol recursivo</strong> (pariente de los L-systems):
+    un tronco engendra 1–3 ramas con ángulos y largos aleatorios dentro del
+    «genoma» de su estación, y así hasta 4–5 niveles. El genoma controla todo:</p>
+    <ul>
+      <li><strong>Primavera:</strong> copa abierta (±0.55 rad), flores de 5 pétalos
+      en las puntas, pétalos cayendo.</li>
+      <li><strong>Verano:</strong> tallos casi verticales (±0.26 rad), girasoles de 12
+      pétalos con disco oscuro, polen flotando hacia arriba.</li>
+      <li><strong>Otoño:</strong> copa ancha, racimos de hojas naranjas y una lluvia
+      constante de hojas que giran al caer.</li>
+      <li><strong>Invierno:</strong> ramas desnudas más profundas (5 niveles), sin
+      follaje, nieve.</li>
+    </ul>
+    <p>El <strong>crecimiento</strong> es un solo número de 0 a 1: cada rama tiene su
+    ventana <code>[t0, t1]</code> y se dibuja en proporción — el tronco primero, las
+    puntas al final, las flores abren al terminar su rama. Marchitarse es el mismo
+    número en reversa. El <strong>viento</strong> son dos senos superpuestos más una
+    ráfaga que empuja el mouse al moverse rápido; la amplitud crece con el cuadrado
+    de la profundidad, así el tronco apenas se mueve y las puntas bailan.</p>
+    <p>Todo se dibuja con <code>quadraticCurveTo</code> (las ramas curvan levemente,
+    nada de líneas rectas muertas) en un solo canvas 2D. Sin sprites, sin imágenes:
+    el peso del jardín entero es el algoritmo.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Interacción y scroll</h2>
+    <ul>
+      <li><strong>Clic = sembrar.</strong> Una planta germina donde tocas (con una
+      pequeña explosión de pétalos en el cursor). Si el jardín pasa de 34 plantas,
+      la más vieja se marchita para dejar lugar — un ciclo, no un vertedero.</li>
+      <li><strong>Scroll = estación.</strong> ScrollTriggers por sección disparan
+      <code>setSeason()</code>: lo plantado se marchita y la estación nueva germina
+      escalonada. El final regresa a primavera — el ciclo cierra.</li>
+      <li><strong>Tallo de progreso:</strong> la barra lateral es un tallo que se llena
+      con el scroll y florece un nodo por estación.</li>
+      <li><strong>Botón «volver a sembrar»</strong> al final, para quedarse jugando.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Detalles que suman</h2>
+    <ul>
+      <li>Loader de 1 segundo: un brote SVG crece con <code>stroke-dashoffset</code>.</li>
+      <li>Las letras del título entran una por una con rebote (<code>back.out</code>),
+      como brotando.</li>
+      <li>Las flores «respiran»: escala ±5% con un seno lento por flor.</li>
+      <li>Pasto procedural en la línea de tierra, mecido por el mismo viento.</li>
+      <li><code>prefers-reduced-motion</code>: jardín ya crecido, sin viento ni partículas.</li>
+      <li>Móvil: 6 plantas en vez de 10, 40 partículas máx, tap para sembrar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>Stack y proceso</h2>
+    <div class="stack">
+      <div><span class="k">render</span><span class="v">Canvas 2D puro — cero librerías de dibujo, cero imágenes</span></div>
+      <div><span class="k">animación ui</span><span class="v">GSAP 3.12 + ScrollTrigger (estaciones, reveals, tallo)</span></div>
+      <div><span class="k">base</span><span class="v">HTML + CSS + JS vanilla, sin build step</span></div>
+      <div><span class="k">tipografía</span><span class="v">Fraunces variable (SOFT/WONK) + Karla — Google Fonts</span></div>
+      <div><span class="k">hosting</span><span class="v">GitHub Pages — estático puro</span></div>
+      <div><span class="k">peso</span><span class="v">~30 KB de código propio; el jardín entero es matemática</span></div>
+    </div>
+    <p><strong>Proceso:</strong> (1) concepto opuesto al sitio anterior → (2) dirección
+    de arte: papel/tinta/acentos estacionales → (3) motor botánico (recursión, genomas,
+    crecimiento, viento) → (4) contenido y layout editorial → (5) <strong>tres rondas
+    de iteración</strong> en navegador real: densidad del jardín, legibilidad, timing
+    de transiciones de estación, partículas, responsive y consola limpia.</p>
+    <p>Para replicarlo: un canvas, una función recursiva con ángulos aleatorios,
+    un número de crecimiento 0→1 compartido por todas las ramas, y un genoma por
+    estación. Todo lo demás es cariño.</p>
+  </section>
+</main>
+
+<footer>
+  <span>vivero — jardín infinito</span>
+  <span>construido por claude (fable 5) — sitio 02/25</span>
+  <a href="../">ver el jardín →</a>
+</footer>
+
+</body>
+</html>

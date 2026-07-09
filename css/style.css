@@ -1,0 +1,484 @@
+/* ═══════════════════════════════════════════════
+   VIVERO — Jardín Infinito
+   Dirección de arte: papel cálido, tinta vegetal,
+   pasteles de estación. Fraunces (soft/wonk) para
+   display + Karla para lectura. Luz y aire.
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --paper: #f6f1e7;
+  --ink: #2f2a25;
+  --ink-soft: rgba(47, 42, 37, 0.68);
+  --ink-faint: rgba(47, 42, 37, 0.38);
+  --rule: rgba(47, 42, 37, 0.14);
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Karla', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* estación (JS las transiciona) */
+  --accent: #d76a94;      /* primavera */
+  --accent-2: #7fae7a;
+  --wash: #fdeef3;
+}
+body[data-season="1"] { --accent: #c8901c; --accent-2: #3e7c4f; --wash: #fdf6e3; }
+body[data-season="2"] { --accent: #c25c2b; --accent-2: #8a4a2b; --wash: #faeadd; }
+body[data-season="3"] { --accent: #6f8fa8; --accent-2: #5b6770; --wash: #edf2f6; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 1.2s ease;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+
+/* ─────────── CANVAS + PAPEL ─────────── */
+
+.wash {
+  position: fixed;
+  top: -34vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140vw;
+  height: 74vh;
+  border-radius: 50%;
+  background-color: var(--wash);
+  filter: blur(70px);
+  opacity: 0.75;
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 1.4s ease;
+}
+
+#garden {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  display: block;
+}
+
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.75 0 0 0 0 0.72 0 0 0 0 0.66 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* ─────────── LOADER ─────────── */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.loader-sprout { width: 60px; height: 80px; }
+#sproutStem {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: stem-grow 0.7s var(--ease) forwards;
+}
+#sproutLeafL, #sproutLeafR {
+  transform-origin: 30px 36px;
+  transform: scale(0);
+  animation: leaf-pop 0.5s var(--ease) forwards;
+}
+#sproutLeafL { animation-delay: 0.45s; }
+#sproutLeafR { animation-delay: 0.6s; }
+@keyframes stem-grow { to { stroke-dashoffset: 0; } }
+@keyframes leaf-pop { to { transform: scale(1); } }
+.loader-word {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* ─────────── TALLO DE PROGRESO ─────────── */
+
+.stem {
+  position: fixed;
+  left: clamp(0.9rem, 2vw, 1.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 42vh;
+  z-index: 40;
+  display: flex;
+  gap: 0.55rem;
+}
+.stem-track {
+  width: 2px;
+  height: 100%;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.stem-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--accent-2), var(--accent));
+  transition: background 1.2s ease;
+}
+.stem-nodes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8% 0;
+}
+.stem-node {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  background: var(--paper);
+  transition: background 0.5s, border-color 0.5s, transform 0.5s;
+}
+.stem-node.is-bloomed {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.35);
+}
+@media (max-width: 900px) { .stem { display: none; } }
+
+/* ─────────── HEADER ─────────── */
+
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.5rem clamp(1.2rem, 4vw, 3rem);
+  pointer-events: none;
+}
+.wordmark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+}
+.wordmark-seed { color: var(--accent); transition: color 1.2s; }
+.header-season, .header-note {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.header-season { color: var(--accent); transition: color 1.2s; font-weight: 700; }
+@media (max-width: 700px) { .header-note { display: none; } }
+
+/* ─────────── HERO ─────────── */
+
+main { position: relative; z-index: 10; }
+section { pointer-events: none; }
+section a, section button { pointer-events: auto; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.2rem 18vh;
+  text-align: center;
+}
+.hero-title {
+  font-family: var(--display);
+  font-weight: 560;
+  font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+  font-size: clamp(4.8rem, 19vw, 17rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ht-letter {
+  display: inline-block;
+  transform: translateY(60%) rotate(6deg);
+  opacity: 0;
+}
+.hero-sub {
+  margin-top: 1.8rem;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 420;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  opacity: 0;
+}
+.hero-hint {
+  margin-top: 3.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+}
+.hint-ring {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: hint-pulse 1.8s var(--ease) infinite;
+  transition: border-color 1.2s;
+}
+@keyframes hint-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.45; }
+}
+
+/* ─────────── ESTACIONES ─────────── */
+
+.season {
+  min-height: 130vh;
+  display: flex;
+  align-items: flex-start;
+  padding: 16vh clamp(1.2rem, 5vw, 4rem) 40vh;
+}
+.season--right { justify-content: flex-end; }
+
+.season-card {
+  max-width: 33rem;
+  background: color-mix(in srgb, var(--paper) 86%, white 14%);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: clamp(1.8rem, 3.4vw, 3rem);
+  box-shadow: 0 24px 60px -30px rgba(47, 42, 37, 0.35);
+  position: relative;
+}
+.season-card::after {
+  content: "";
+  position: absolute;
+  top: 10px; left: 10px; right: -10px; bottom: -10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.season-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  transition: color 1.2s;
+}
+.season-num {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+}
+.season-title {
+  font-family: var(--display);
+  font-weight: 540;
+  font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 90;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.3rem;
+}
+.season-title em {
+  font-style: italic;
+  color: var(--accent);
+  transition: color 1.2s;
+}
+.season-text {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 1.6rem;
+}
+.season-facts { list-style: none; }
+.season-facts li {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  padding: 0.55rem 0 0.55rem 1.4rem;
+  border-top: 1px dashed var(--rule);
+  position: relative;
+}
+.season-facts li::before {
+  content: "✳";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  transition: color 1.2s;
+}
+
+/* ─────────── FINAL ─────────── */
+
+.finale {
+  min-height: 120vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.2rem 22vh;
+}
+.finale-line {
+  font-family: var(--display);
+  font-weight: 460;
+  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
+  line-height: 1.2;
+}
+.finale-line--big {
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-variation-settings: "SOFT" 90, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.03em;
+}
+.finale-line em { font-style: italic; color: var(--accent); transition: color 1.2s; }
+.replant {
+  margin-top: 3rem;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.9rem 1.8rem;
+  cursor: pointer;
+  transition: background 0.35s, color 0.35s, transform 0.35s var(--ease);
+}
+.replant:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+/* ─────────── FOOTER ─────────── */
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 92%, white 8%);
+  padding: clamp(2.4rem, 5vw, 4rem) clamp(1.2rem, 4vw, 3rem) 1.4rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.4rem;
+  margin-bottom: 3rem;
+}
+.footer-note {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 26rem;
+}
+.footer-note strong { color: var(--ink); font-weight: 700; }
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.footer-label { color: var(--ink-faint); font-size: 0.68rem; }
+.guide-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.guide-eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  transition: letter-spacing 0.35s var(--ease), color 1.2s;
+}
+.guide-link:hover .guide-eyebrow { letter-spacing: 0.34em; }
+.guide-big {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  border-bottom: 1.5px solid var(--rule);
+  padding-bottom: 0.35rem;
+  transition: border-color 0.35s;
+}
+.guide-link:hover .guide-big { border-color: var(--accent); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ─────────── FLOR DE CLIC ─────────── */
+
+.click-bloom {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  width: 0; height: 0;
+}
+.click-bloom span {
+  position: absolute;
+  width: 9px; height: 9px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  opacity: 0.9;
+  animation: petal-fly 0.8s var(--ease) forwards;
+}
+@keyframes petal-fly {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ─────────── RESPONSIVE ─────────── */
+
+@media (max-width: 900px) {
+  .season { padding-bottom: 52vh; min-height: 115vh; }
+  .season--right { justify-content: flex-start; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+}
+
+/* ─────────── MOVIMIENTO REDUCIDO ─────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-ring { animation: none; }
+  .ht-letter { transform: none !important; opacity: 1 !important; }
+  .hero-sub, .hero-hint { opacity: 1 !important; }
+}
